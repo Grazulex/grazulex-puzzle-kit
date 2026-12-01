@@ -2,14 +2,17 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { EventBus } from '../event-bus/EventBus'
 
 vi.mock('howler', () => {
-  const Howl = vi.fn().mockImplementation(() => ({
-    play: vi.fn().mockReturnValue(1),
-    stop: vi.fn(),
-    volume: vi.fn(),
-    fade: vi.fn(),
-    loop: vi.fn(),
-    playing: vi.fn().mockReturnValue(false),
-  }))
+  // Vitest 4: a mock used with `new` needs a function (not arrow) implementation.
+  const Howl = vi.fn().mockImplementation(function () {
+    return {
+      play: vi.fn().mockReturnValue(1),
+      stop: vi.fn(),
+      volume: vi.fn(),
+      fade: vi.fn(),
+      loop: vi.fn(),
+      playing: vi.fn().mockReturnValue(false),
+    }
+  })
   return { Howl }
 })
 
